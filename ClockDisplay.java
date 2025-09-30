@@ -9,6 +9,8 @@
  * and reacts by incrementing the display and applying the proper meridian designation. This is done in the usual clock
  * fashion: the hour increments when the minutes roll over to zero and the meridian switches from AM to PM or vice versa when the hours roll over after 12.
  * 
+ * This clock stores the hours internally from 1-12.
+ * 
  * @author Michael Kölling and David J. Barnes
  * @version 2025.09.29
  */
