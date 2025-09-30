@@ -12,6 +12,7 @@
  * This class stores the hours internally from 1-23.
  * 
  * @author Michael Kölling and David J. Barnes
+ * @author Christian Gorosica
  * @version 2025.09.29
  */
 public class ClockDisplay
