@@ -1,16 +1,18 @@
 
 /**
- * The ClockDisplay class implements a digital clock display for a
- * European-style 24 hour clock. The clock shows hours and minutes. The 
- * range of the clock is 00:00 (midnight) to 23:59 (one minute before 
- * midnight).
+ * The ClockDisplay class implements a digital clock display for an
+ * American-style 12 hour clock. The clock shows hours and minutes. The 
+ * range of the clock is 12:00AM (midnight) - 11:59AM (one minute before noon) and 
+ * 12:00PM (noon) - 11:59PM (one minute before midnight).
  * 
  * The clock display receives "ticks" (via the timeTick method) every minute
- * and reacts by incrementing the display. This is done in the usual clock
- * fashion: the hour increments when the minutes roll over to zero.
+ * and reacts by incrementing the display and applying the proper meridian designation. This is done in the usual clock
+ * fashion: the hour increments when the minutes roll over to zero and the meridian switches from AM to PM or vice versa when the hours roll over after 12.
+ * 
+ * This class stores the hours internally from 1-23.
  * 
  * @author Michael Kölling and David J. Barnes
- * @version 2016.02.29
+ * @version 2025.09.29
  */
 public class ClockDisplay
 {
@@ -55,8 +57,7 @@ public class ClockDisplay
     }
 
     /**
-     * Set the time of the display to the specified hour and
-     * minute.
+     * Set the time of the display to the specified hour and minute.
      */
     public void setTime(int hour, int minute)
     {
@@ -66,7 +67,7 @@ public class ClockDisplay
     }
 
     /**
-     * Return the current time of this display in the format HH:MM.
+     * Return the current time of this display in the format HH:MM and either the meridian designation of AM or PM.
      */
     public String getTime()
     {
@@ -78,7 +79,24 @@ public class ClockDisplay
      */
     private void updateDisplay()
     {
-        displayString = hours.getDisplayValue() + ":" + 
-                        minutes.getDisplayValue();
+        int hourValue = hours.getValue();
+        
+        String meridian; //Meridian designation from internal 24 hours
+        
+        if (hourValue < 12) {
+            meridian = "AM";
+        } else {
+            meridian = "PM";
+        }
+        
+        int displayHour = hourValue % 12;
+        
+        if (displayHour == 0) {
+            displayHour = 12;
+        }
+        
+        displayString = displayHour + ":" + 
+                        minutes.getDisplayValue() + " " +
+                        meridian;
     }
 }
